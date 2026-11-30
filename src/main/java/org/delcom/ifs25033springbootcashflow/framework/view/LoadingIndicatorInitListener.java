@@ -11,6 +11,21 @@ import org.springframework.stereotype.Component;
 @Component
 public class LoadingIndicatorInitListener implements VaadinServiceInitListener {
 
+    private static final String CONNECTION_STATUS_ROLE_SCRIPT = """
+            const applyConnectionStatusRole = () => {
+              const indicator = document.querySelector('vaadin-connection-indicator');
+              if (!indicator) return false;
+              indicator.setAttribute('role', 'status');
+              return true;
+            };
+            if (!applyConnectionStatusRole()) {
+              const observer = new MutationObserver(() => {
+                if (applyConnectionStatusRole()) observer.disconnect();
+              });
+              observer.observe(document.body, { childList: true, subtree: true });
+            }
+            """;
+
     @Override
     public void serviceInit(ServiceInitEvent event) {
         event.getSource().addUIInitListener(uiEvent -> {
@@ -19,20 +34,7 @@ public class LoadingIndicatorInitListener implements VaadinServiceInitListener {
             conf.setFirstDelay(150);
             conf.setSecondDelay(600);
             conf.setThirdDelay(1500);
-            uiEvent.getUI().getPage().executeJs("""
-                    const applyConnectionStatusRole = () => {
-                      const indicator = document.querySelector('vaadin-connection-indicator');
-                      if (!indicator) return false;
-                      indicator.setAttribute('role', 'status');
-                      return true;
-                    };
-                    if (!applyConnectionStatusRole()) {
-                      const observer = new MutationObserver(() => {
-                        if (applyConnectionStatusRole()) observer.disconnect();
-                      });
-                      observer.observe(document.body, { childList: true, subtree: true });
-                    }
-                    """);
+            uiEvent.getUI().getPage().executeJs(CONNECTION_STATUS_ROLE_SCRIPT);
         });
     }
 }
