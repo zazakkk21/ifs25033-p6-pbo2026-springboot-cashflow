@@ -67,6 +67,12 @@ pipeline {
                     ./mvnw -B clean verify -Pproduction \
                         -Dmaven.repo.local="$MAVEN_LOCAL_REPO"
 
+                    echo "=== Prepare SonarQube Java libraries ==="
+                    ./mvnw -B org.apache.maven.plugins:maven-dependency-plugin:3.8.1:copy-dependencies \
+                        -DincludeScope=test \
+                        -DoutputDirectory=target/dependency \
+                        -Dmaven.repo.local="$MAVEN_LOCAL_REPO"
+
                     echo "=== Build & Tests Passed ==="
                     ls -lh target/*.jar || true
                     ls -lh target/site/jacoco/jacoco.xml || true
