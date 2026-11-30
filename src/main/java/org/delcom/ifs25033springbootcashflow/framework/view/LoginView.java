@@ -25,7 +25,7 @@ import org.delcom.ifs25033springbootcashflow.usecase.AuthUseCase;
 
 @Route("login")
 @PageTitle("Login")
-public class LoginView extends VerticalLayout {
+public class LoginView extends MainContentView {
 
     public LoginView(AuthUseCase authUseCase, IUserRepository userRepository) {
         if (AuthSession.currentUser(userRepository).isPresent()) {

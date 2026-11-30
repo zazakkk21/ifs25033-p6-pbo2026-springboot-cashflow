@@ -5,7 +5,6 @@ import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.html.Span;
-import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.BeforeEnterEvent;
 import com.vaadin.flow.router.BeforeEnterObserver;
 import com.vaadin.flow.router.HasUrlParameter;
@@ -21,7 +20,7 @@ import org.delcom.ifs25033springbootcashflow.usecase.UserUseCase;
 
 @Route(value = "user-transactions", layout = MainLayout.class)
 @PageTitle("Transaksi Pengguna")
-public class UserTransactionsView extends VerticalLayout
+public class UserTransactionsView extends MainContentView
         implements HasUrlParameter<Integer>, BeforeEnterObserver {
     private final UserUseCase userUseCase;
     private final FinanceUseCase financeUseCase;

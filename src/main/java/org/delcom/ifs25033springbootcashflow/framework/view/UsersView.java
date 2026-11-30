@@ -8,7 +8,6 @@ import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.html.Span;
-import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.BeforeEnterEvent;
 import com.vaadin.flow.router.BeforeEnterObserver;
 import com.vaadin.flow.router.PageTitle;
@@ -19,7 +18,7 @@ import org.delcom.ifs25033springbootcashflow.usecase.UserUseCase;
 
 @Route(value = "users", layout = MainLayout.class)
 @PageTitle("Daftar Pengguna")
-public class UsersView extends VerticalLayout implements BeforeEnterObserver {
+public class UsersView extends MainContentView implements BeforeEnterObserver {
 
     public UsersView(UserUseCase userUseCase) {
         setSizeFull();

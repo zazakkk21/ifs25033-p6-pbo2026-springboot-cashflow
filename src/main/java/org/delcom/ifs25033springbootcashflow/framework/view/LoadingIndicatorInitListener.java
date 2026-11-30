@@ -19,6 +19,20 @@ public class LoadingIndicatorInitListener implements VaadinServiceInitListener {
             conf.setFirstDelay(150);
             conf.setSecondDelay(600);
             conf.setThirdDelay(1500);
+            uiEvent.getUI().getPage().executeJs("""
+                    const applyConnectionStatusRole = () => {
+                      const indicator = document.querySelector('vaadin-connection-indicator');
+                      if (!indicator) return false;
+                      indicator.setAttribute('role', 'status');
+                      return true;
+                    };
+                    if (!applyConnectionStatusRole()) {
+                      const observer = new MutationObserver(() => {
+                        if (applyConnectionStatusRole()) observer.disconnect();
+                      });
+                      observer.observe(document.body, { childList: true, subtree: true });
+                    }
+                    """);
         });
     }
 }

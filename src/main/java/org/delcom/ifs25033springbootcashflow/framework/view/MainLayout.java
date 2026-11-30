@@ -61,6 +61,7 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver, AfterN
         header.getStyle()
                 .set("background", "#FFFFFF")
                 .set("border-bottom", "1px solid #E5E7EB");
+        header.getElement().setAttribute("role", "banner");
         addToNavbar(header);
     }
 
@@ -231,6 +232,8 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver, AfterN
         drawer.getStyle()
                 .set("background", "#FFFFFF")
                 .set("border-right", "1px solid #E5E7EB");
+        drawer.getElement().setAttribute("role", "complementary");
+        drawer.getElement().setAttribute("aria-label", "Menu samping");
 
         Div brand = new Div();
         brand.getStyle()
@@ -242,6 +245,8 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver, AfterN
         menu.setPadding(true);
         menu.setSpacing(false);
         menu.getStyle().set("gap", "0.35rem").set("padding-top", "1rem");
+        menu.getElement().setAttribute("role", "navigation");
+        menu.getElement().setAttribute("aria-label", "Navigasi utama");
 
         menu.add(navItem("Transaksi Saya", FinanceView.class, "", VaadinIcon.MONEY));
         menu.add(navItem("Profil", ProfileView.class, "profile", VaadinIcon.USER));

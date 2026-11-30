@@ -11,7 +11,6 @@ import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.notification.NotificationVariant;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
-import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.select.Select;
 import com.vaadin.flow.component.textfield.NumberField;
 import com.vaadin.flow.component.textfield.TextArea;
@@ -42,7 +41,7 @@ import java.util.concurrent.atomic.AtomicReference;
 
 @Route(value = "", layout = MainLayout.class)
 @PageTitle("Cashflow")
-public class FinanceView extends VerticalLayout {
+public class FinanceView extends MainContentView {
     private final FinanceUseCase financeUseCase;
     private final FinanceAiUseCase financeAiUseCase;
     private final FinancePresenter presenter;

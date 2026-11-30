@@ -25,7 +25,7 @@ import org.delcom.ifs25033springbootcashflow.usecase.AuthUseCase;
 
 @Route("register")
 @PageTitle("Registrasi")
-public class RegisterView extends VerticalLayout {
+public class RegisterView extends MainContentView {
 
     public RegisterView(AuthUseCase authUseCase, IUserRepository userRepository) {
         if (AuthSession.currentUser(userRepository).isPresent()) {
