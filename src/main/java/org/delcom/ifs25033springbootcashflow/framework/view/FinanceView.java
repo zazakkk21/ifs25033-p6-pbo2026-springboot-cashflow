@@ -42,10 +42,10 @@ import java.util.concurrent.atomic.AtomicReference;
 @Route(value = "", layout = MainLayout.class)
 @PageTitle("Cashflow")
 public class FinanceView extends MainContentView {
-    private final FinanceUseCase financeUseCase;
-    private final FinanceAiUseCase financeAiUseCase;
-    private final FinancePresenter presenter;
-    private final FileStorage fileStorage;
+    private final transient FinanceUseCase financeUseCase;
+    private final transient FinanceAiUseCase financeAiUseCase;
+    private final transient FinancePresenter presenter;
+    private final transient FileStorage fileStorage;
     private final int userId;
     private final TextField search = new TextField("Cari transaksi");
     private final Select<TransactionTypeFilter> typeFilter = new Select<>();

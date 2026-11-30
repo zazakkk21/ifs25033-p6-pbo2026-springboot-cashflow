@@ -22,9 +22,9 @@ import org.delcom.ifs25033springbootcashflow.usecase.UserUseCase;
 @PageTitle("Transaksi Pengguna")
 public class UserTransactionsView extends MainContentView
         implements HasUrlParameter<Integer>, BeforeEnterObserver {
-    private final UserUseCase userUseCase;
-    private final FinanceUseCase financeUseCase;
-    private final FinancePresenter presenter;
+    private final transient UserUseCase userUseCase;
+    private final transient FinanceUseCase financeUseCase;
+    private final transient FinancePresenter presenter;
     private final Grid<Transaction> grid = new Grid<>(Transaction.class, false);
     private final H1 title = new H1("Transaksi Pengguna");
 

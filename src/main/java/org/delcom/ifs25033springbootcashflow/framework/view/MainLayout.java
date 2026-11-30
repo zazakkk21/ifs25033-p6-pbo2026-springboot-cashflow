@@ -30,7 +30,7 @@ import java.util.List;
  */
 public class MainLayout extends AppLayout implements BeforeEnterObserver, AfterNavigationObserver {
 
-    private final IUserRepository userRepository;
+    private final transient IUserRepository userRepository;
     private final List<NavEntry> navEntries = new ArrayList<>();
     private final Image headerAvatarImage = new Image();
     private final Span headerAvatarInitial = new Span();

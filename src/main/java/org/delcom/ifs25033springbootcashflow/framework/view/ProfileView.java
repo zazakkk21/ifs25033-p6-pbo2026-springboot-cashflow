@@ -34,8 +34,8 @@ import java.util.concurrent.atomic.AtomicReference;
 @PageTitle("Profil")
 public class ProfileView extends MainContentView {
 
-    private final UserUseCase userUseCase;
-    private final FileStorage fileStorage;
+    private final transient UserUseCase userUseCase;
+    private final transient FileStorage fileStorage;
     private final Image photoPreview = new Image();
     private final Span photoInitial = new Span();
     private final Div photoFrame = new Div();

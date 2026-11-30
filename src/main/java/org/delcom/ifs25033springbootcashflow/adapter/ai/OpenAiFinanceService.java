@@ -128,18 +128,22 @@ public class OpenAiFinanceService implements IFinanceAiService {
                 throw new DomainException("Respon AI tidak memiliki pilihan");
             }
             JsonNode content = choices.get(0).get("message").get("content");
-            if (content == null || content.asText().isBlank()) {
+            if (content == null) {
                 throw new DomainException("Konten respon AI kosong");
             }
-            JsonNode items = objectMapper.readTree(stripMarkdownCodeFence(content.asText()));
+            String contentText = content.asString("");
+            if (contentText.isBlank()) {
+                throw new DomainException("Konten respon AI kosong");
+            }
+            JsonNode items = objectMapper.readTree(stripMarkdownCodeFence(contentText));
             if (!items.isArray()) {
                 throw new DomainException("Respon AI harus berupa JSON array");
             }
             List<AiGeneratedTransaction> transactions = new ArrayList<>();
             for (JsonNode item : items) {
-                String description = item.path("description").asText("");
+                String description = item.path("description").asString("");
                 long amount = item.path("amount").asLong(0);
-                TransactionType type = TransactionType.valueOf(item.path("type").asText("").toUpperCase());
+                TransactionType type = TransactionType.valueOf(item.path("type").asString("").toUpperCase());
                 transactions.add(new AiGeneratedTransaction(description, amount, type));
             }
             if (transactions.isEmpty()) {
