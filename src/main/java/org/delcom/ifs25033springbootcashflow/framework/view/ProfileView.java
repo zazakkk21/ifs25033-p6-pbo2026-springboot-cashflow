@@ -104,8 +104,8 @@ public class ProfileView extends MainContentView {
                     showError("Pilih file foto terlebih dahulu");
                     return;
                 }
-                String path = fileStorage.store("profiles", filename, new ByteArrayInputStream(data));
-                User updated = userUseCase.updatePhoto(user.getId(), path);
+                String path = this.fileStorage.store("profiles", filename, new ByteArrayInputStream(data));
+                User updated = this.userUseCase.updatePhoto(user.getId(), path);
                 AuthSession.refresh(updated);
                 refreshPhoto(updated);
                 pendingPhotoName.set(null);
@@ -125,7 +125,7 @@ public class ProfileView extends MainContentView {
             loadingBar.setVisible(true);
             saveProfile.setEnabled(false);
             try {
-                User updated = userUseCase.updateProfile(user.getId(), fullName.getValue(), password.getValue());
+                User updated = this.userUseCase.updateProfile(user.getId(), fullName.getValue(), password.getValue());
                 AuthSession.refresh(updated);
                 password.clear();
                 loadingBar.setVisible(false);

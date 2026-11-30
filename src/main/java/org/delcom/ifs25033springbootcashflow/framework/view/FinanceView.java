@@ -125,7 +125,7 @@ public class FinanceView extends MainContentView {
                 }
                 String path = null;
                 if (proofName.get() != null && proofData.get() != null) {
-                    path = fileStorage.store("transactions", proofName.get(),
+                    path = this.fileStorage.store("transactions", proofName.get(),
                             new ByteArrayInputStream(proofData.get()));
                 }
                 financeUseCase.addTransaction(userId, description.getValue(), numericAmount.longValue(),
@@ -191,7 +191,7 @@ public class FinanceView extends MainContentView {
         generate.addClickListener(event -> {
             try {
                 generatedTransactions.clear();
-                generatedTransactions.addAll(financeAiUseCase.generateTransactions(prompt.getValue()));
+                generatedTransactions.addAll(this.financeAiUseCase.generateTransactions(prompt.getValue()));
                 refreshAiGrid();
                 saveGenerated.setEnabled(!generatedTransactions.isEmpty());
             } catch (DomainException ex) {
@@ -200,7 +200,7 @@ public class FinanceView extends MainContentView {
         });
         saveGenerated.addClickListener(event -> {
             try {
-                financeAiUseCase.saveGeneratedTransactions(userId, generatedTransactions);
+                this.financeAiUseCase.saveGeneratedTransactions(userId, generatedTransactions);
                 generatedTransactions.clear();
                 refreshAiGrid();
                 saveGenerated.setEnabled(false);
