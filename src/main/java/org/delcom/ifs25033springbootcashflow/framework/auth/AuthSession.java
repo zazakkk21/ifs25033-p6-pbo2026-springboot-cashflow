@@ -146,6 +146,7 @@ public final class AuthSession {
         Cookie cookie = new Cookie(COOKIE_NAME, String.valueOf(userId));
         cookie.setPath("/");
         cookie.setHttpOnly(true);
+        cookie.setSecure(true);
         cookie.setMaxAge(COOKIE_MAX_AGE_SECONDS);
         response.addCookie(cookie);
     }
@@ -158,6 +159,7 @@ public final class AuthSession {
         Cookie cookie = new Cookie(COOKIE_NAME, "");
         cookie.setPath("/");
         cookie.setHttpOnly(true);
+        cookie.setSecure(true);
         cookie.setMaxAge(0);
         response.addCookie(cookie);
     }
